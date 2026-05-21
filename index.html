@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>給昱德</title>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            /* 奶油草莓牛奶般的可愛漸層背景 */
+            background: linear-gradient(135deg, #FFF5E1 0%, #FFE4E1 100%);
+            /* 深可可色的字體 */
+            color: #5D4037;
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        .card-container {
+            max-width: 800px;
+            padding: 40px;
+            line-height: 2.5;
+            font-size: 1.6rem;
+            letter-spacing: 4px;
+            font-weight: 700;
+        }
+
+        /* 負責控制出場的彈跳動畫 */
+        .fade-in-wrapper {
+            opacity: 0;
+            display: inline-block;
+            transform: translateY(20px) scale(0.8);
+            /* 使用 cubic-bezier 做出 Q 彈的效果 */
+            animation: popIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+        }
+
+        /* 負責控制出場後的上下浮動動畫 */
+        .float-char {
+            display: inline-block;
+            /* 讓字體有可愛的立體微陰影 */
+            text-shadow: 2px 2px 0px rgba(255, 182, 193, 0.7);
+            animation: floatUpDown 2s ease-in-out infinite alternate;
+        }
+
+        /* 彈跳出場的關鍵影格 */
+        @keyframes popIn {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        /* 持續浮動的關鍵影格 */
+        @keyframes floatUpDown {
+            0% {
+                transform: translateY(0px);
+            }
+            100% {
+                transform: translateY(-8px);
+            }
+        }
+        
+        /* 手機版字體微調 */
+        @media (max-width: 600px) {
+            .card-container {
+                font-size: 1.3rem;
+                padding: 25px;
+                line-height: 2.2;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container" id="text-container"></div>
+
+    <script>
+        // ==========================================
+        // 1. 請在這裡修改你想說的話！
+        // 支援多行，可以使用 \n 來換行。
+        // ==========================================
+        const yourMessage = `嗨！
+昱德老師， 感謝老師從國一教了會令人滿頭問號的數學題目 像是同於mod
+到了國二 老師開始帶我們走入專題，在這裡 我跟老師學到了很多有趣的數學知識
+最後的國三 我跟同學們都開始認真準備會考，昱德老師也花了很多心思在我們身上
+被氣得快剩真空了
+最後謝謝您願意輸入完這一大串網址
+要來猜猜我是誰嗎:>`;
+
+        // ==========================================
+        // 2. 可以在這裡調整文字出現的速度
+        // 數字越小，字出現得越快
+        // ==========================================
+        const delayBetweenChars = 0.12; 
+
+        // ------------------------------------------
+        // 以下為動畫運算邏輯，不需修改
+        // ------------------------------------------
+        const container = document.getElementById('text-container');
+        let htmlContent = '';
+        let currentDelay = 0.5; // 最初始的延遲時間
+
+        // 逐字解析並加上動畫標籤
+        for (let i = 0; i < yourMessage.length; i++) {
+            const char = yourMessage[i];
+            
+            if (char === '\n') {
+                htmlContent += '<br>';
+            } else if (char === ' ') {
+                htmlContent += '<span style="display:inline-block; width: 0.5em;">&nbsp;</span>';
+            } else {
+                // 給每個字一個隨機的浮動起始時間，這樣字體才會高低起伏，不會整排一起動
+                const randomFloatDelay = (Math.random() * 2).toFixed(2); 
+                
+                htmlContent += `
+                    <span class="fade-in-wrapper" style="animation-delay: ${currentDelay}s">
+                        <span class="float-char" style="animation-delay: -${randomFloatDelay}s">${char}</span>
+                    </span>`;
+                currentDelay += delayBetweenChars;
+            }
+        }
+
+        // 將處理好的文字放入畫面中
+        container.innerHTML = htmlContent;
+    </script>
+</body>
+</html>
